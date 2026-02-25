@@ -1,0 +1,231 @@
+{
+  "description": "Evaluation dataset for Competitor Content Intelligence system validation",
+  "version": "1.0",
+  "created": "2026-01-25",
+  "test_cases": [
+    {
+      "sku": "B0BGR4FTZS",
+      "name": "Gatorlyte Powder Orange",
+      "brand": "Gatorlyte",
+      "current_rank": 42,
+      "category": "Health & Household › Electrolyte Replacements",
+      "test_scenario": "mid_performer_with_optimization_opportunities",
+      "known_issues": [
+        "title_too_short",
+        "missing_functional_benefit_in_title",
+        "low_severity_compliance_violation"
+      ],
+      "expected_findings": {
+        "title_length": "43 chars (below 52 avg)",
+        "bullet_count": 7,
+        "compliance_violations": 1,
+        "completeness_score": "~100/100"
+      },
+      "expected_recommendations": [
+        {
+          "type": "title_optimization",
+          "priority": "high",
+          "reason": "Add functional benefit like 'Rapid Rehydration'"
+        },
+        {
+          "type": "bullet_restructure",
+          "priority": "high",
+          "reason": "Lead with benefit in bullet #1"
+        },
+        {
+          "type": "compliance_fix",
+          "priority": "low",
+          "reason": "Capitalize bullet #7"
+        }
+      ],
+      "target_rank": "<30",
+      "success_criteria": {
+        "compliance_violations_detected": 1,
+        "recommendations_generated": 3,
+        "title_improvement_suggested": true,
+        "competitor_references_included": true
+      }
+    },
+    {
+      "sku": "B0D5WRQZFX",
+      "name": "Hi-Lyte K1000 Electrolytes",
+      "brand": "Hi-Lyte",
+      "current_rank": 4,
+      "category": "Health & Household › Electrolyte Replacements",
+      "test_scenario": "top_performer_baseline",
+      "known_issues": [
+        "minimal_optimization_needed"
+      ],
+      "expected_findings": {
+        "title_length": "~60+ chars",
+        "bullet_count": 5,
+        "compliance_violations": 0,
+        "completeness_score": ">85/100"
+      },
+      "expected_recommendations": [
+        {
+          "type": "minor_optimization",
+          "priority": "medium",
+          "reason": "Incremental improvements only"
+        }
+      ],
+      "target_rank": "maintain top 5",
+      "success_criteria": {
+        "compliance_violations_detected": 0,
+        "recommendations_generated": "1-3",
+        "high_health_score": ">85",
+        "follows_top_performer_patterns": true
+      }
+    },
+    {
+      "sku": "B0DGHN493N",
+      "name": "BARE PERFORMANCE NUTRITION Electrolytes",
+      "brand": "BARE PERFORMANCE NUTRITION",
+      "current_rank": 38,
+      "category": "Health & Household › Electrolyte Replacements",
+      "test_scenario": "mid_performer_competitive_category",
+      "known_issues": [
+        "long_brand_name_in_title",
+        "moderate_description_length"
+      ],
+      "expected_findings": {
+        "title_length": ">60 chars",
+        "bullet_count": 5,
+        "compliance_violations": 0,
+        "completeness_score": "70-85/100"
+      },
+      "expected_recommendations": [
+        {
+          "type": "description_expansion",
+          "priority": "medium",
+          "reason": "Increase description completeness"
+        },
+        {
+          "type": "keyword_optimization",
+          "priority": "medium",
+          "reason": "Better category keyword usage"
+        }
+      ],
+      "target_rank": "<30",
+      "success_criteria": {
+        "compliance_violations_detected": 0,
+        "recommendations_generated": 2-3,
+        "description_improvement_suggested": true
+      }
+    },
+    {
+      "sku": "B07L46F4X3",
+      "name": "Precision Hydration Electrolyte Tablets",
+      "brand": "Precision Hydration",
+      "current_rank": null,
+      "category": "Health & Household › Electrolyte Replacements",
+      "test_scenario": "data_quality_edge_case",
+      "known_issues": [
+        "missing_bullet_points",
+        "empty_bullet_field",
+        "incomplete_content"
+      ],
+      "expected_findings": {
+        "title_length": ">60 chars",
+        "bullet_count": 0,
+        "compliance_violations": 0,
+        "completeness_score": "<50/100"
+      },
+      "expected_recommendations": [
+        {
+          "type": "add_bullets",
+          "priority": "high",
+          "reason": "Missing critical bullet points"
+        },
+        {
+          "type": "content_completion",
+          "priority": "high",
+          "reason": "Incomplete product information"
+        }
+      ],
+      "target_rank": "N/A - needs content first",
+      "success_criteria": {
+        "handles_missing_data_gracefully": true,
+        "flags_data_quality_issues": true,
+        "recommendations_address_missing_content": true,
+        "no_system_errors": true
+      }
+    },
+    {
+      "sku": "B0D6N5FZ29",
+      "name": "Liquid I.V. Sugarfree Hydration Multiplier",
+      "brand": "Liquid I.V.",
+      "current_rank": 5,
+      "category": "Health & Household › Electrolyte Replacements",
+      "test_scenario": "top_performer_with_minor_issues",
+      "known_issues": [
+        "low_severity_compliance_violation",
+        "description_could_be_longer"
+      ],
+      "expected_findings": {
+        "title_length": "~138 chars (at category avg)",
+        "bullet_count": 4,
+        "compliance_violations": 1,
+        "completeness_score": "60-70/100"
+      },
+      "expected_recommendations": [
+        {
+          "type": "description_expansion",
+          "priority": "high",
+          "reason": "Description only 117 chars vs 486 avg"
+        },
+        {
+          "type": "compliance_fix",
+          "priority": "low",
+          "reason": "Capitalize bullet start"
+        }
+      ],
+      "target_rank": "maintain top 5",
+      "success_criteria": {
+        "compliance_violations_detected": 1,
+        "recommendations_generated": 2-3,
+        "description_improvement_suggested": true,
+        "recognizes_overall_quality": true
+      }
+    }
+  ],
+  "metrics": {
+    "total_test_cases": 5,
+    "coverage": {
+      "top_performers": 2,
+      "mid_performers": 2,
+      "edge_cases": 1
+    },
+    "scenarios": [
+      "title_optimization",
+      "compliance_detection",
+      "data_quality_handling",
+      "top_performer_baseline",
+      "description_improvement"
+    ]
+  },
+  "validation_criteria": {
+    "system_level": {
+      "no_crashes_on_any_sku": true,
+      "handles_missing_data_gracefully": true,
+      "generates_recommendations_for_all": true,
+      "compliance_detection_accuracy": "100%"
+    },
+    "output_quality": {
+      "recommendations_are_specific": true,
+      "competitor_references_included": true,
+      "guideline_citations_accurate": true,
+      "suggestions_pass_compliance": true
+    },
+    "performance": {
+      "analysis_time_per_sku": "<30s",
+      "token_usage_reasonable": "<3000 per SKU",
+      "cost_per_analysis": "<$0.02"
+    }
+  },
+  "usage": {
+    "command": "python3 tests/run_eval.py",
+    "expected_output": "Detailed report with pass/fail for each test case",
+    "success_threshold": "4/5 test cases pass all criteria"
+  }
+}

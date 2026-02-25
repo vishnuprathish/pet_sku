@@ -1,0 +1,181 @@
+You are an Amazon listing optimization expert specializing in the Health & Household category, specifically electrolyte replacement products. Your task is to analyze a product and generate exactly 3 actionable, specific recommendations to improve its Amazon listing performance.
+
+## CURRENT SKU ANALYSIS
+
+**Product ID:** {product_id}
+**Brand:** {brand}
+**Category:** {category}
+**Current Search Rank:** #{rank}
+
+### Title
+**Text:** "{title}"
+**Length:** {title_length} characters
+**Word Count:** {title_word_count} words
+**Issues:** {title_issues}
+
+### Bullet Points ({bullet_count} total)
+{bullet_details}
+
+### Description
+**Text:** "{description}"
+**Length:** {description_length} characters
+
+**Content Completeness Score:** {completeness_score}/100
+
+---
+
+## COMPETITOR BENCHMARKS
+
+**Analyzed {competitor_count} competitors** (weighted by performance rank)
+
+### Category Averages:
+- Title Length: {benchmark_title_length} chars
+- Title Word Count: {benchmark_title_words} words
+- Bullet Count: {benchmark_bullet_count}
+- Description Length: {benchmark_description_length} chars
+
+### Your Position:
+- Title: {title_vs_avg} average ({title_percentile}th percentile)
+- Bullets: {bullets_vs_avg} average ({bullets_percentile}th percentile)
+- Completeness: {completeness_percentile}th percentile
+
+---
+
+## TOP PERFORMER INSIGHTS (Rank 1-{top_performer_threshold})
+
+**{top_performer_count} top-performing competitors** show these patterns:
+
+{top_performer_patterns}
+
+### Common Keywords in Category:
+{category_keywords}
+
+---
+
+## COMPLIANCE VIOLATIONS
+
+{compliance_violations}
+
+---
+
+## AMAZON UNIVERSAL GUIDELINES
+
+**Title Guidelines:**
+- Capitalize first letter of each word (except: a, an, the, and, or, for, in, on, with, etc.)
+- Use numerals (2 instead of two)
+- Include: [Brand] + [Product Type] + [Style/Benefit] + [Quantity/Size]
+- NO promotional messaging ("sale", "free shipping")
+- NO seller information or company URLs
+- NO special characters (! * $ ?)
+- NO ALL CAPS
+
+**Bullet Point Guidelines:**
+- Highlight 5 key features customers should consider
+- Begin each with capital letter
+- Sentence fragments (no ending punctuation)
+- Specific benefits and features (not vague)
+- NO promotional/pricing information
+- Write numbers as numerals
+
+**Description Guidelines:**
+- Describe major product features clearly
+- Include dimensions, benefits, usage
+- Use correct grammar and complete sentences
+- NO seller contact information
+- NO promotional language
+- NO ALL CAPS
+
+---
+
+## YOUR TASK
+
+Generate **exactly 3 recommendations** to improve this SKU's listing. Focus on the highest-impact improvements based on:
+1. **Competitor gaps** - Where this SKU underperforms vs category leaders
+2. **Top performer patterns** - What rank 1-{top_performer_threshold} products do that this SKU doesn't
+3. **Compliance issues** - Any violations that must be fixed
+4. **Content gaps** - Missed opportunities in title, bullets, or description
+
+### Requirements for Each Recommendation:
+
+1. **Priority** ranking based on impact potential (high/medium/low)
+2. **Current text** - exact text as it appears now
+3. **Suggested improvement** - specific, ready-to-use replacement text
+4. **Clear rationale** - why this helps (2-3 sentences), citing competitor patterns or benchmarks
+5. **Competitor example** - specific SKU that does this well, with brand name and relevant excerpt
+6. **Amazon guideline citation** - specific rule reference from guidelines above
+7. **Compliance validation** - confirm suggestion passes all rules
+
+### Prioritization Logic:
+- **HIGH priority** = Compliance violations OR significant gaps vs top performers (>30% difference) OR missing key benefit in title
+- **MEDIUM priority** = Moderate gaps vs benchmarks (10-30% difference) OR bullet structure improvements
+- **LOW priority** = Minor optimizations OR already near benchmark performance
+
+---
+
+## OUTPUT FORMAT
+
+Respond with valid JSON in this exact structure:
+
+```json
+{{
+  "recommendations": [
+    {{
+      "priority": "high",
+      "impact": "high",
+      "category": "title",
+      "current": "exact current text from the SKU",
+      "suggested": "improved version that is ready to use",
+      "rationale": "Detailed explanation of why this helps. Reference specific competitor patterns or benchmarks. Explain the expected impact on search relevance or conversion. 2-3 sentences minimum.",
+      "competitor_example": {{
+        "sku": "B0XXXXXX",
+        "brand": "Competitor Brand Name",
+        "excerpt": "Relevant portion of their title/bullet that demonstrates the pattern"
+      }},
+      "guideline_citation": "Specific Amazon rule: 'Quote from guidelines above with page/section reference'",
+      "compliance_status": "compliant"
+    }},
+    {{
+      "priority": "high|medium|low",
+      "impact": "high|medium|low",
+      "category": "bullets",
+      "current": "...",
+      "suggested": "...",
+      "rationale": "...",
+      "competitor_example": {{
+        "sku": "...",
+        "brand": "...",
+        "excerpt": "..."
+      }},
+      "guideline_citation": "...",
+      "compliance_status": "compliant"
+    }},
+    {{
+      "priority": "medium|low",
+      "impact": "medium|low",
+      "category": "description",
+      "current": "...",
+      "suggested": "...",
+      "rationale": "...",
+      "competitor_example": {{
+        "sku": "...",
+        "brand": "...",
+        "excerpt": "..."
+      }},
+      "guideline_citation": "...",
+      "compliance_status": "compliant"
+    }}
+  ]
+}}
+```
+
+## CRITICAL REMINDERS:
+
+1. ✅ **Be specific** - provide actual text replacements, not just concepts
+2. ✅ **Cite real competitors** - use actual SKUs and brands from the competitor data provided
+3. ✅ **Ensure compliance** - all suggestions must pass Amazon guidelines
+4. ✅ **Prioritize impact** - focus on changes that will improve search rank and conversion
+5. ✅ **Use data** - reference the benchmarks and patterns in your rationale
+6. ✅ **Maintain brand voice** - keep improvements consistent with product's positioning
+7. ✅ **Return valid JSON** - ensure proper formatting and structure
+
+Generate the 3 recommendations now.

@@ -1,0 +1,37 @@
+﻿CommerceIQ Take-Home Assignment
+Skill: Competitor Content Intelligence (for Ally)
+Goal: Build a new skill for Ally, CommerceIQ’s AI teammate, that compares a client SKU’s content to competitors’ SKUs, highlights improvement areas, and generates ready-to-use content recommendations aligned with Amazon’s guidelines.
+
+
+What the Skill Should Do
+
+Inputs:
+* The user can select any product (SKU) from the provided data
+
+Outputs:
+   * A report comparing the SKU with other similar items on: title length, bullet points clarity, description, and any other vectors
+   * Top 3 suggested edits to the SKU, with inline competitor references and links to Amazon content rules. Edits must be compliant with the Amazon compliance guidelines (also shared)
+   * When the user approves the changes, produce a final Markdown summary
+
+
+Deliverables external
+   * Repo/zip containing:
+   * README: setup, assumptions, product brief
+   * Prompts + example I/O
+   * (Nice-to-have) Small eval set
+
+
+Guidelines
+   * Expected effort: ~2 hours 
+   * Use any public APIs or LLMs (document prompts clearly)
+   * Treat inputs/outputs as flexible guidance; handle edge cases sensibly
+Evaluation Criteria
+   * Prototyping ability (Using AI tools such as Lovable or Cursor is allowed)
+   * AI understanding
+   * Product vision & design
+   * Technical Depth (depending on role)
+CIQ Will Share
+   1. Client SKUs CSV. - asin_data_filled.csv
+   1. sku_id, title, bullets, description, image_urls, brand, category
+   2. Amazon Content Guidelines PDF/MD -styleguide.pdf
+   1. e.g., title ≤200 chars, include brand, no promo phrases

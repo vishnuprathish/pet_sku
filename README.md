@@ -1,6 +1,6 @@
-# Competitor Content Intelligence Skill for Ally
+# Competitor Content Intelligence
 
-**CommerceIQ Take-Home Assignment - WAT Framework Implementation**
+**Amazon SKU Content Analyzer — WAT Framework**
 
 ---
 
@@ -19,7 +19,7 @@ pip install -r requirements.txt
 
 ### 2. Configure OpenAI API Key
 
-The API key is already configured in `.env`:
+Copy `.env.template` to `.env` and add your key:
 
 ```bash
 OPENAI_API_KEY=[your key goes here]
@@ -47,11 +47,9 @@ Open the URL displayed in terminal (typically http://localhost:8501)
 
 ---
 
-## Product Brief
+## What This Does
 
-### What This Does
-
-This skill for **Ally** (CommerceIQ's AI teammate) analyzes Amazon product listings by comparing a client's SKU to category competitors and generating specific, actionable recommendations to improve content performance.
+Analyzes Amazon product listings by comparing a target SKU to category competitors and generating specific, actionable recommendations to improve content performance.
 
 ### Key Features
 
@@ -68,7 +66,7 @@ This skill for **Ally** (CommerceIQ's AI teammate) analyzes Amazon product listi
 
 ### Input
 
-- **SKU ID** from `asin_data_filled.csv` (30 electrolyte replacement products)
+- **SKU ID** from `asin_data_filled.csv`
 - Example: `B0BGR4FTZS` (Gatorlyte Powder Orange)
 
 ### Output
@@ -86,19 +84,19 @@ This skill for **Ally** (CommerceIQ's AI teammate) analyzes Amazon product listi
 
 ```
 pet_sku/
-├── README.md                           ⭐ This file
+├── README.md                           This file
 ├── requirements.txt                    Python dependencies
-├── .env                                OpenAI API key (configured)
+├── .env                                OpenAI API key (gitignored)
 ├── CLAUDE.md                           WAT framework instructions
 │
-├── asin_data_filled.csv                ⭐ Product data (30 SKUs)
-├── styleguide.pdf                      Amazon Pet Supplies guidelines
+├── asin_data_filled.csv                Product data (30 SKUs)
+├── styleguide.pdf                      Amazon content guidelines (gitignored)
 │
 ├── workflows/
-│   └── competitor_analysis.md          ⭐ Complete SOP workflow
+│   └── competitor_analysis.md          Complete SOP workflow
 │
 ├── prompts/
-│   └── recommendation_prompt.txt       ⭐ LLM prompt template
+│   └── recommendation_prompt.txt       LLM prompt template
 │
 ├── tools/
 │   ├── core/                           Analysis modules
@@ -116,19 +114,17 @@ pet_sku/
 │   │   └── guidelines.py               Universal Amazon rules
 │   │
 │   └── dashboard/
-│       └── app.py                      ⭐ Streamlit dashboard (main UI)
+│       └── app.py                      Streamlit dashboard (main UI)
 │
-├── examples/                           ⭐ Example outputs
-│   ├── B0BGR4FTZS_report.md            Sample report (to be generated)
-│   └── B0D6N5FZ29_report.md            Sample report (to be generated)
+├── examples/                           Example outputs
+│   ├── B0BGR4FTZS_report.md
+│   └── B0D6N5FZ29_report.md
 │
 └── .tmp/                               Generated outputs (disposable)
     ├── {sku}_analysis.json
     ├── {sku}_recommendations.json
     └── {sku}_report.md
 ```
-
-⭐ = Key deliverables for assignment review
 
 ---
 
@@ -186,12 +182,12 @@ result = rec_gen.generate(num_recommendations=3)
 report_gen = ReportGenerator(analysis, comparison, compliance, result['recommendations'])
 report_gen.save_report(f'.tmp/{sku_id}_report.md')
 
-print(f"✅ Analysis complete: .tmp/{sku_id}_report.md")
+print(f"Analysis complete: .tmp/{sku_id}_report.md")
 ```
 
 ### Method 3: Workflow Execution
 
-See [workflows/competitor_analysis.md](workflows/competitor_analysis.md) for complete SOP with step-by-step process, edge case handling, and performance considerations.
+See [workflows/competitor_analysis.md](workflows/competitor_analysis.md) for the complete SOP with step-by-step process, edge case handling, and performance considerations.
 
 ---
 
@@ -203,14 +199,13 @@ See [workflows/competitor_analysis.md](workflows/competitor_analysis.md) for com
 - **Agents** (Layer 2): AI orchestration and decision-making
 - **Tools** (Layer 3): Deterministic Python execution
 
-This separation ensures reliability - probabilistic AI handles reasoning while deterministic code handles execution.
+This separation ensures reliability — probabilistic AI handles reasoning while deterministic code handles execution.
 
 ### Key Design Decisions
 
 #### 1. Universal Guidelines Extraction
-- Extracted category-agnostic principles from Amazon Pet Supplies guide
+- Extracted category-agnostic principles from Amazon guidelines
 - Focus on universal rules: no promo, proper caps, no seller info, etc.
-- Not using pet-specific limits (e.g., 50-char title restriction)
 
 #### 2. Dual Competitor Identification
 - **Primary**: Category-based grouping (`retailer_category_node`)
@@ -240,42 +235,19 @@ This separation ensures reliability - probabilistic AI handles reasoning while d
 
 ### Data Assumptions
 
-1. **Category Consistency**: All 30 SKUs in `asin_data_filled.csv` are in the same broad category (Health & Household > Electrolyte Replacements)
-   - Enables meaningful competitor comparison
-   - Some subcategory variation is acceptable
-
-2. **Ranking System**: Lower numbers indicate better performance
-   - `avg_rank_search` and `avg_rank_category` where 1 is best
-   - Used for weighting insights
-
-3. **Data Quality**: Some SKUs have empty bullets or truncated descriptions
-   - Handled gracefully with validation
-   - Flagged in reports
+1. **Category Consistency**: All SKUs in `asin_data_filled.csv` are in the same broad category (Health & Household > Electrolyte Replacements)
+2. **Ranking System**: Lower numbers indicate better performance (`avg_rank_search`, `avg_rank_category`)
+3. **Data Quality**: Some SKUs may have empty bullets or truncated descriptions — handled gracefully
 
 ### Guideline Assumptions
 
-4. **Universal Principles**: Amazon Pet Supplies guide contains universal rules applicable across categories
-   - Not using pet-specific limits (e.g., 50-char title)
-   - Focus on universal compliance: no promo, proper caps, no seller info
-
+4. **Universal Principles**: Guidelines contain universal rules applicable across categories
 5. **Content Focus**: Text optimization only (images out of scope)
 
 ### Operational Assumptions
 
-6. **OpenAI API**: Key provided and functional
-   - Stored securely in `.env`
-   - Costs ~$0.01-0.02 per SKU analysis
-
-7. **Assignment Scope**: 2-hour core functionality with production-quality architecture
-   - Prioritizes completeness and good design
-   - Built as ongoing tool (not one-off script)
-
-8. **Execution Time**: 15-30 seconds typical per SKU
-   - Data loading: 1-2s
-   - Analysis: 2-3s
-   - TF-IDF: 2-4s
-   - LLM call: 5-15s
-   - Report: 1-2s
+6. **OpenAI API**: Key provided and functional, stored securely in `.env`
+7. **Execution Time**: 15-30 seconds typical per SKU
 
 ---
 
@@ -286,7 +258,7 @@ This separation ensures reliability - probabilistic AI handles reasoning while d
 - **pandas**: CSV manipulation, data grouping, filtering
 - **scikit-learn**: TF-IDF vectorization for competitor similarity
 - **openai** (>=1.12.0): GPT-4 integration with structured outputs
-- **streamlit**: Interactive dashboard (no front-end coding required)
+- **streamlit**: Interactive dashboard
 - **python-dotenv**: Secure credential management
 
 ### Compliance Rules Engine
@@ -326,7 +298,7 @@ similarities = cosine_similarity(target_vector, tfidf_matrix)
 
 ### LLM Prompt Structure
 
-See [prompts/recommendation_prompt.txt](prompts/recommendation_prompt.txt) for complete template.
+See [prompts/recommendation_prompt.txt](prompts/recommendation_prompt.txt) for the complete template.
 
 **Context Provided to GPT-4**:
 1. Current SKU full analysis (title, bullets, description with metrics)
@@ -369,127 +341,25 @@ health_score = min(100, max(0,
 
 - **Completeness Score** (0-100): Based on title length, bullet count, description completeness
 - **Compliance Penalty**: -5 points per violation
-- **Range**: 0-100
-- **Thresholds**:
-  - 80+: ✅ Excellent
-  - 60-79: ⚠️ Needs Work
-  - <60: ❌ Critical Issues
+- **Thresholds**: 80+ Excellent, 60-79 Needs Work, <60 Critical Issues
 
 ---
 
-## Performance Characteristics
-
-### Typical Execution
+## Performance
 
 - **Time**: 15-30 seconds per SKU
-- **Cost**: $0.01-0.02 per analysis (GPT-4o)
+- **Cost**: ~$0.01-0.02 per analysis (GPT-4o)
 - **Tokens**: ~2000-3000 per request
 
-### Optimization Strategies
-
-1. **Cache TF-IDF matrix**: Calculate once, reuse for batch processing
-2. **Data caching**: Streamlit `@st.cache_data` decorator
-3. **Model selection**: Use `gpt-4o-mini` for dev/testing (10x cheaper)
-4. **Batch processing**: Group similar SKUs to reduce API calls
-
----
-
-## Deliverables
-
-### Core Deliverables ✅
-
-1. **Working Code**:
-   - ✅ Interactive Streamlit dashboard
-   - ✅ Complete analysis pipeline (7 steps)
-   - ✅ LLM-powered recommendations with GPT-4
-   - ✅ Universal compliance validation
-   - ✅ Comprehensive Markdown reports
-
-2. **Documentation**:
-   - ✅ This README with setup, assumptions, architecture
-   - ✅ Complete workflow SOP ([workflows/competitor_analysis.md](workflows/competitor_analysis.md))
-   - ✅ Documented LLM prompt template ([prompts/recommendation_prompt.txt](prompts/recommendation_prompt.txt))
-
-3. **Quality**:
-   - ✅ 17+ production-quality Python modules (~2500+ lines)
-   - ✅ Modular WAT framework design
-   - ✅ Error handling with retry logic and fallbacks
-   - ✅ 100% deterministic compliance validation
-
-### Enhanced Features 🚀
-
-4. **Architecture**:
-   - ✅ Rank-weighted competitor insights
-   - ✅ Dual competitor identification (category + similarity)
-   - ✅ Universal principles (category-agnostic)
-   - ✅ Structured LLM output with validation
-
-5. **User Experience**:
-   - ✅ Interactive dashboard (no CLI needed)
-   - ✅ Real-time analysis with progress indicators
-   - ✅ Visual health score display
-   - ✅ Downloadable reports
-
-### Pending (To Be Generated)
-
-6. **Examples**:
-   - 📊 `examples/B0BGR4FTZS_report.md` (Gatorlyte Orange)
-   - 📊 `examples/B0D6N5FZ29_report.md` (Liquid I.V.)
-   - 📊 `prompts/example_io.md` (Documented example I/O)
+**Optimization tips**:
+1. Cache TF-IDF matrix — calculate once, reuse for batch processing
+2. Streamlit `@st.cache_data` for data caching
+3. Use `gpt-4o-mini` for dev/testing (10x cheaper)
+4. Batch similar SKUs to reduce API calls
 
 ---
 
-## Success Criteria
-
-### Assignment Requirements ✅
-
-- ✅ **User can select any SKU** from CSV
-- ✅ **System generates comparison report** with metrics vs competitors
-- ✅ **System identifies 3 specific recommendations**
-- ✅ **Each recommendation includes**:
-  - ✅ Current vs suggested text (ready to use)
-  - ✅ Competitor reference from actual data
-  - ✅ Amazon guideline citation
-  - ✅ Compliance verification
-- ✅ **Output in Markdown format** with download option
-- ✅ **Complete documentation** (README, workflow SOP, prompts)
-
-### Quality Metrics ✅
-
-- ✅ **Compliance accuracy**: 100% (rule-based, deterministic)
-- ✅ **Recommendations are specific**: Exact text replacements, not concepts
-- ✅ **Guideline citations are accurate**: Traceable references
-- ✅ **Code is production-quality**: Modular, documented, error-handled
-- ✅ **Built for ongoing use**: Dashboard interface, not one-off script
-
----
-
-## Next Steps
-
-### To Complete Assignment Submission
-
-1. **Generate example reports** (run dashboard for 2-3 SKUs):
-   ```bash
-   streamlit run tools/dashboard/app.py
-   # Analyze B0BGR4FTZS and download report
-   # Analyze B0D6N5FZ29 and download report
-   ```
-
-2. **Create example I/O documentation**:
-   - Document prompt examples with actual input/output
-   - Show LLM request/response format
-
-3. **Test end-to-end**:
-   - Verify multiple SKUs
-   - Check compliance detection
-   - Validate recommendations
-
-4. **Package for submission**:
-   - Ensure all files are present
-   - Verify API key works
-   - Test fresh installation
-
-### To Extend (Future)
+## Extending the Project
 
 - Add more product categories
 - Implement A/B testing tracking
@@ -500,19 +370,5 @@ health_score = min(100, max(0,
 
 ---
 
-## Contact & Support
-
 **Built with**: WAT Framework (Workflows, Agents, Tools)
 **Powered by**: OpenAI GPT-4 + Universal Amazon Guidelines
-**Assignment**: CommerceIQ Take-Home - Ally Skill Development
-
-For questions about the implementation, see:
-- [workflows/competitor_analysis.md](workflows/competitor_analysis.md) - Complete SOP
-- [prompts/recommendation_prompt.txt](prompts/recommendation_prompt.txt) - LLM prompt
-- [CLAUDE.md](CLAUDE.md) - WAT framework instructions
-
----
-
-**Assignment Status**: Core implementation complete ✅
-**Ready for review**: Yes
-**Next steps**: Generate example reports and finalize documentation

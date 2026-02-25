@@ -341,9 +341,6 @@ print(f"✅ Analysis complete: .tmp/{sku_id}_report.md")
 - Better prompts discovered → Update `prompts/recommendation_prompt.txt`
 - LLM model upgrade → Update `tools/utils/llm_client.py` model parameter
 
-**Version History**:
-- v1.0 (2026-01-24): Initial implementation for CommerceIQ assignment
-
 ---
 
 **Workflow Author**: WAT Framework (Workflows, Agents, Tools)
